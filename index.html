@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Refugio 💙</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #141e30, #243b55);
+      color: white;
+      text-align: center;
+      overflow-x: hidden;
+    }
+    header {
+      padding: 30px;
+      animation: fadeIn 2s ease-in-out;
+    }
+    h1 { font-size: 2.5em; }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 20px;
+      margin: 15px;
+      width: 260px;
+      backdrop-filter: blur(10px);
+      transition: 0.3s;
+    }
+    .card:hover { transform: scale(1.05); }
+
+    button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 10px;
+      background: #00c6ff;
+      color: white;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    textarea {
+      width: 90%;
+      height: 80px;
+      border-radius: 10px;
+      border: none;
+      padding: 10px;
+      margin-top: 10px;
+    }
+
+    .chat {
+      max-height: 200px;
+      overflow-y: auto;
+      text-align: left;
+      margin-bottom: 10px;
+    }
+
+    .msg { margin: 5px 0; }
+
+    .bot { color: #00ffd5; }
+    .user { color: #fff; }
+
+    .counter {
+      font-size: 1.5em;
+      margin-top: 10px;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(-20px);} 
+      to {opacity: 1; transform: translateY(0);} 
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Refugio 💙</h1>
+  <p>No tienes que poder con todo hoy.</p>
+</header>
+
+<div class="container">
+
+  <!-- MUSICA -->
+  <div class="card">
+    <h3>🎧 Música calmante</h3>
+    <audio controls>
+      <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <!-- CONSEJERO IA SIMPLE -->
+  <div class="card">
+    <h3>🤖 Consejero</h3>
+    <div class="chat" id="chat"></div>
+    <input type="text" id="input" placeholder="Cuéntame cómo te sientes...">
+    <button onclick="sendMsg()">Enviar</button>
+  </div>
+
+  <!-- CONTADOR -->
+  <div class="card">
+    <h3>📆 Tu progreso</h3>
+    <p>Días sintiéndote mejor:</p>
+    <div class="counter" id="days">0</div>
+    <button onclick="addDay()">+1 día</button>
+  </div>
+
+  <!-- DESAHOGO -->
+  <div class="card">
+    <h3>💭 Desahogo</h3>
+    <textarea placeholder="Escribe todo aquí..."></textarea>
+    <button onclick="alert('Lo que sientes importa 💙')">Guardar</button>
+  </div>
+
+</div>
+
+<script>
+let days = 0;
+
+function addDay(){
+  days++;
+  document.getElementById('days').innerText = days;
+}
+
+function sendMsg(){
+  let input = document.getElementById('input');
+  let chat = document.getElementById('chat');
+
+  let userText = input.value;
+  if(userText.trim() === '') return;
+
+  chat.innerHTML += `<div class='msg user'>🧍 ${userText}</div>`;
+
+  let response = getResponse(userText);
+  setTimeout(()=>{
+    chat.innerHTML += `<div class='msg bot'>🤖 ${response}</div>`;
+    chat.scrollTop = chat.scrollHeight;
+  }, 500);
+
+  input.value = '';
+}
+
+function getResponse(text){
+  text = text.toLowerCase();
+
+  if(text.includes('triste') || text.includes('llorar')){
+    return 'Está bien llorar. No tienes que ser fuerte todo el tiempo 💙';
+  }
+  if(text.includes('solo') || text.includes('nadie')){
+    return 'Aunque se sienta así, no estás solo/a. Tu historia importa 🌙';
+  }
+  if(text.includes('ansiedad') || text.includes('miedo')){
+    return 'Respira conmigo: inhala 4, sostén 4, exhala 4 🌿';
+  }
+  if(text.includes('no valgo')){
+    return 'Eso no es verdad. Tu valor no depende de un momento 💫';
+  }
+
+  return 'Estoy aquí para escucharte. Cuéntame más 💙';
+}
+</script>
+
+</body>
+</html>
